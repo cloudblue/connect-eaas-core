@@ -57,7 +57,6 @@ flake8-future-import = "~0.4"
 flake8-broken-line = ">=0.3,<1.1"
 flake8-pyproject = "^1.2.2"
 pytest-asyncio = "^0.20.1"
-mock = { version = "^4.0.3", markers = "python_version < '3.8'" }
 fs = "^2.4.12"
 responses = ">=0.14.0,<1"
 pytest-httpx = ">=0.20"
