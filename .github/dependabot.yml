@@ -8,11 +8,17 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 2
+    # Room for the major updates that come as their own pull requests, next to the monthly group.
+    open-pull-requests-limit: 5
     ignore:
       # 12.2 breaks mkdocstrings 1.0.6. Drop this together with the cap in pyproject.toml.
       - dependency-name: "pymdown-extensions"
         versions: [">=12.2"]
+      # 0.137 replaced included routes with _IncludedRouter, which WebApplicationBase.get_routers()
+      # can't read. Dependabot counts 0.x releases as minor updates, so it would land in the group.
+      # Drop this together with the cap in pyproject.toml.
+      - dependency-name: "fastapi"
+        versions: [">=0.137"]
     groups:
       python-dependencies:
         applies-to: version-updates
