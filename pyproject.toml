@@ -61,7 +61,7 @@ fs = "^2.4.12"
 responses = ">=0.14.0,<1"
 pytest-httpx = ">=0.20"
 Faker = "^14.2.0"
-flake8-isort = "^6.1.0"
+flake8-isort = "^7.0.0"
 django-rql = "^4.4.0"
 
 [tool.poetry.group.docs]
