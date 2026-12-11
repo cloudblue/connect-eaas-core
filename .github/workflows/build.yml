@@ -43,6 +43,8 @@ jobs:
         poetry run mkdocs build --strict --site-dir "$RUNNER_TEMP/site"
   sonar:
     needs: [test]
+    # Runs started by Dependabot don't get SONAR_TOKEN, so the scan can't log in.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
