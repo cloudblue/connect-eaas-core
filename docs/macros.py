@@ -42,11 +42,11 @@ def get_events(extension_type):  # noqa: CCR001
 
     lines = []
 
-    for group, events in itertools.groupby(definitions, key=lambda x: x['group']):
+    for group, group_events in itertools.groupby(definitions, key=lambda x: x['group']):
 
         lines.extend([f'### {group}', ''])
 
-        events = sorted(events, key=lambda x: x['category'])
+        events = sorted(group_events, key=lambda x: x['category'])
 
         for category, defs in itertools.groupby(events, key=lambda x: x['category']):
             lines.extend(
